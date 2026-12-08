@@ -51,6 +51,12 @@ export const contacts: Contact[] = [
     emoji: "🛒",
     href: "https://www.lancers.jp/profile/hasshi-taka23",
   },
+  {
+    label: "ココナラ",
+    description: "ココナラ経由でのご依頼",
+    emoji: "🛒",
+    href: "https://coconala.com/users/6445163",
+  },
 ];
 
 export const strengths = [
