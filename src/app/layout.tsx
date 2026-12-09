@@ -55,14 +55,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line py-6 text-sm text-muted">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5">
             <p>© 2026 {profile.name}</p>
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              GitHub（コードを見る）
-            </a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href={profile.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                X（制作のようすを発信）
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                GitHub（コードを見る）
+              </a>
+            </div>
           </div>
         </footer>
       </body>

@@ -11,6 +11,7 @@ export const profile = {
     "一貫して制作しています。",
   ],
   githubUrl: "https://github.com/kotori-code",
+  xUrl: "https://x.com/kotori_code",
 };
 
 export type Contact = {
