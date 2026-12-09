@@ -12,6 +12,7 @@ export const profile = {
   ],
   githubUrl: "https://github.com/kotori-code",
   xUrl: "https://x.com/kotori_code",
+  instagramUrl: "https://www.instagram.com/kotori_code.se/",
 };
 
 export type Contact = {

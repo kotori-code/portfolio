@@ -65,6 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 X（制作のようすを発信）
               </a>
               <a
+                href={profile.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                Instagram
+              </a>
+              <a
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
