@@ -111,6 +111,7 @@ export const services = [
     items: [
       "Google スプレッドシート・フォーム・カレンダーと連携した、更新しやすい仕組み",
       "Google Apps Script を使った、手作業の自動化",
+      "kintone のカスタマイズ（画面へのボタン追加・Google カレンダーや AI との連携）",
       "天気・地図など、外部サービスのデータを取り込む機能",
       "AI（Claude・ChatGPT など）を組み込んだ機能",
     ],
