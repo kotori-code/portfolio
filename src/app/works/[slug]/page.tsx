@@ -15,7 +15,11 @@ export async function generateMetadata(props: PageProps<"/works/[slug]">): Promi
   const { slug } = await props.params;
   const work = getWork(slug);
   if (!work) return {};
-  return { title: work.title, description: work.catchphrase };
+  return {
+    title: work.title,
+    description: work.catchphrase,
+    alternates: { canonical: `/works/${work.slug}` },
+  };
 }
 
 export default async function WorkPage(props: PageProps<"/works/[slug]">) {

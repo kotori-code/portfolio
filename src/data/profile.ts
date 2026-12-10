@@ -2,6 +2,8 @@
 
 export const profile = {
   name: "kotori-code",
+  // 検索エンジンに伝える正式な URL（公開先が 2 つあるため、こちらに統一する）
+  siteUrl: "https://kotori-code-portfolio.vercel.app",
   // 文の途中で改行されないよう、区切りごとに配列にしている（画面では区切りの位置でだけ折り返す）
   lead: ["「ちょっと困った」を", "解決します。"],
   description: [
