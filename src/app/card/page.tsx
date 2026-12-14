@@ -88,17 +88,24 @@ export default function CardPage() {
             お問い合わせフォーム
           </a>
         )}
-        <div className="mt-4 flex justify-center gap-6 text-muted">
-          <a href={profile.xUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-            X
+        <div className="mt-5 flex justify-center gap-4">
+          <a
+            href={profile.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent active:scale-95"
+          >
+            <XIcon />
           </a>
           <a
             href={profile.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-ink"
+            aria-label="Instagram"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent active:scale-95"
           >
-            Instagram
+            <InstagramIcon />
           </a>
         </div>
       </section>
@@ -150,6 +157,33 @@ function LineMark() {
         d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"
         fill="#FFFFFF"
       />
+    </svg>
+  );
+}
+
+// X のマーク（黒 1 色）
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+// Instagram のマーク（線だけで描いた 1 色）
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
