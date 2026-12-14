@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { KotoriIcon } from "@/components/KotoriIcon";
+import { Reveal } from "@/components/Reveal";
 import { card, contacts, profile } from "@/data/profile";
 import { getWork, type Work } from "@/data/works";
 
@@ -22,54 +23,91 @@ const cardWorks = card.workSlugs
 
 export default function CardPage() {
   return (
-    <main className="mx-auto max-w-md px-5 pb-16 pt-10">
-      {/* 名前・肩書き */}
-      <section className="text-center">
-        <KotoriIcon className="mx-auto h-24 w-24" />
-        <h1 className="mt-4 text-2xl font-bold tracking-tight">{profile.name}</h1>
-        <p className="mt-1 text-sm font-medium text-primary-dark">{card.title}</p>
-        <p className="mt-4 text-lg font-bold leading-snug">
-          {card.tagline.map((phrase) => (
-            <span key={phrase} className="inline-block">
-              {phrase}
-            </span>
-          ))}
+    <main className="mx-auto max-w-md px-5 pb-16">
+      {/* 1 画面目: 名前から「メールを送る」までを、開いたときに上から順に出す */}
+      <section className="flex min-h-[calc(100svh-3.5rem)] flex-col">
+        <div className="flex flex-1 flex-col justify-center py-8">
+          <div className="text-center">
+            <div className="fade-up">
+              <KotoriIcon className="mx-auto h-24 w-24" />
+            </div>
+            <h1 className="fade-up mt-4 text-2xl font-bold tracking-tight" style={{ animationDelay: "150ms" }}>
+              {profile.name}
+            </h1>
+            <p
+              className="fade-up mt-1 text-sm font-medium text-primary-dark"
+              style={{ animationDelay: "250ms" }}
+            >
+              {card.title}
+            </p>
+            <p className="fade-up mt-4 text-lg font-bold leading-snug" style={{ animationDelay: "400ms" }}>
+              {card.tagline.map((phrase) => (
+                <span key={phrase} className="inline-block">
+                  {phrase}
+                </span>
+              ))}
+            </p>
+          </div>
+
+          {/* その場で押してもらうボタン。LINE の友だち追加を一番目立たせる */}
+          <div className="mt-8 space-y-3">
+            <div className="fade-up" style={{ animationDelay: "600ms" }}>
+              <a
+                href={card.lineUrl}
+                className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-5 text-lg font-bold text-white shadow-md transition hover:bg-primary-dark active:scale-[0.98]"
+              >
+                <LineMark />
+                LINE で友だち追加
+              </a>
+              <p className="mt-3 text-center text-xs text-muted">
+                押すと LINE が開きます。「追加」を押して完了です
+              </p>
+            </div>
+            <div className="fade-up" style={{ animationDelay: "750ms" }}>
+              <a
+                href={mailUrl}
+                className="flex min-h-14 items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-surface px-6 py-4 font-bold text-primary-dark transition hover:bg-primary/5 active:scale-[0.98]"
+              >
+                <span aria-hidden>✉️</span>
+                メールを送る
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 下にも続きがあることを知らせる */}
+        <p
+          className="fade-up pb-4 text-center text-xs text-muted"
+          style={{ animationDelay: "1100ms" }}
+          aria-hidden
+        >
+          実績を見る
+          <span className="hint-bounce mt-1 block text-base">↓</span>
         </p>
       </section>
 
-      {/* その場で押してもらうボタン。LINE の友だち追加を一番目立たせる */}
-      <section className="mt-8 space-y-3">
-        <a
-          href={card.lineUrl}
-          className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-5 text-lg font-bold text-white shadow-md transition hover:bg-primary-dark active:scale-[0.98]"
-        >
-          <LineMark />
-          LINE で友だち追加
-        </a>
-        <p className="text-center text-xs text-muted">押すと LINE が開きます。「追加」を押して完了です</p>
-        <a
-          href={mailUrl}
-          className="flex min-h-14 items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-surface px-6 py-4 font-bold text-primary-dark transition hover:bg-primary/5 active:scale-[0.98]"
-        >
-          <span aria-hidden>✉️</span>
-          メールを送る
-        </a>
+      {/* 2 画面目から: スクロールして画面に入ったら出す */}
+      <Reveal className="mt-6">
         <Link
           href="/"
           className="flex min-h-14 items-center justify-center rounded-2xl border border-line bg-surface px-6 py-4 font-bold transition hover:border-accent active:scale-[0.98]"
         >
           ポートフォリオを見る
         </Link>
-      </section>
+      </Reveal>
 
       {/* 実績 */}
       {cardWorks.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-center text-sm font-bold tracking-widest text-muted">実績</h2>
+          <Reveal>
+            <h2 className="text-center text-sm font-bold tracking-widest text-muted">実績</h2>
+          </Reveal>
           <ul className="mt-4 space-y-3">
-            {cardWorks.map((work) => (
+            {cardWorks.map((work, index) => (
               <li key={work.slug}>
-                <WorkRow work={work} />
+                <Reveal delay={index * 120}>
+                  <WorkRow work={work} />
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -77,7 +115,7 @@ export default function CardPage() {
       )}
 
       {/* そのほかの連絡先 */}
-      <section className="mt-12 text-center text-sm">
+      <Reveal className="mt-12 text-center text-sm">
         {formUrl !== "" && (
           <a
             href={formUrl}
@@ -88,20 +126,27 @@ export default function CardPage() {
             お問い合わせフォーム
           </a>
         )}
-        <div className="mt-4 flex justify-center gap-6 text-muted">
-          <a href={profile.xUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-            X
+        <div className="mt-5 flex justify-center gap-4">
+          <a
+            href={profile.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent active:scale-95"
+          >
+            <XIcon />
           </a>
           <a
             href={profile.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-ink"
+            aria-label="Instagram"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent active:scale-95"
           >
-            Instagram
+            <InstagramIcon />
           </a>
         </div>
-      </section>
+      </Reveal>
     </main>
   );
 }
@@ -150,6 +195,33 @@ function LineMark() {
         d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"
         fill="#FFFFFF"
       />
+    </svg>
+  );
+}
+
+// X のマーク（黒 1 色）
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+// Instagram のマーク（線だけで描いた 1 色）
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
