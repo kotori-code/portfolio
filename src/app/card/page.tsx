@@ -23,24 +23,27 @@ const cardWorks = card.workSlugs
 
 export default function CardPage() {
   return (
+    // 鳥が画面の外から飛んでくるので、横にはみ出した分は隠す（横スクロールを出さない）
+    <div className="overflow-x-clip">
     <main className="mx-auto max-w-md px-5 pb-16">
       {/* 1 画面目: 名前から「メールを送る」までを、開いたときに上から順に出す */}
       <section className="flex min-h-[calc(100svh-3.5rem)] flex-col">
         <div className="flex flex-1 flex-col justify-center py-8">
           <div className="text-center">
-            <div className="fade-up">
-              <KotoriIcon className="mx-auto h-24 w-24" />
+            {/* 鳥: 左から羽ばたきながら飛んできて着地する */}
+            <div className="bird-fly-in">
+              <KotoriIcon className="mx-auto h-24 w-24" wingClassName="bird-wing" />
             </div>
-            <h1 className="fade-up mt-4 text-2xl font-bold tracking-tight" style={{ animationDelay: "150ms" }}>
+            <h1 className="fade-up mt-4 text-2xl font-bold tracking-tight" style={{ animationDelay: "900ms" }}>
               {profile.name}
             </h1>
             <p
               className="fade-up mt-1 text-sm font-medium text-primary-dark"
-              style={{ animationDelay: "250ms" }}
+              style={{ animationDelay: "1000ms" }}
             >
               {card.title}
             </p>
-            <p className="fade-up mt-4 text-lg font-bold leading-snug" style={{ animationDelay: "400ms" }}>
+            <p className="fade-up mt-4 text-lg font-bold leading-snug" style={{ animationDelay: "1150ms" }}>
               {card.tagline.map((phrase) => (
                 <span key={phrase} className="inline-block">
                   {phrase}
@@ -51,7 +54,7 @@ export default function CardPage() {
 
           {/* その場で押してもらうボタン。LINE の友だち追加を一番目立たせる */}
           <div className="mt-8 space-y-3">
-            <div className="fade-up" style={{ animationDelay: "600ms" }}>
+            <div className="fade-up" style={{ animationDelay: "1300ms" }}>
               <a
                 href={card.lineUrl}
                 className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-5 text-lg font-bold text-white shadow-md transition hover:bg-primary-dark active:scale-[0.98]"
@@ -63,7 +66,7 @@ export default function CardPage() {
                 押すと LINE が開きます。「追加」を押して完了です
               </p>
             </div>
-            <div className="fade-up" style={{ animationDelay: "750ms" }}>
+            <div className="fade-up" style={{ animationDelay: "1450ms" }}>
               <a
                 href={mailUrl}
                 className="flex min-h-14 items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-surface px-6 py-4 font-bold text-primary-dark transition hover:bg-primary/5 active:scale-[0.98]"
@@ -78,7 +81,7 @@ export default function CardPage() {
         {/* 下にも続きがあることを知らせる */}
         <p
           className="fade-up pb-4 text-center text-xs text-muted"
-          style={{ animationDelay: "1100ms" }}
+          style={{ animationDelay: "1900ms" }}
           aria-hidden
         >
           実績を見る
@@ -148,6 +151,7 @@ export default function CardPage() {
         </div>
       </Reveal>
     </main>
+    </div>
   );
 }
 
