@@ -21,6 +21,11 @@ export const profile = {
 export const card = {
   title: "アプリ・システム開発",
   tagline: ["毎日の手間を、", "ボタン１つで簡単に。"],
+  // 名刺から一番押してほしいボタン（LINE の友だち追加）
+  lineUrl: "https://lin.ee/RfUr8Mz",
+  email: "kotoricode@gmail.com",
+  // メールのボタンを押したときに、件名に最初から入れておく文
+  emailSubject: "名刺を見てご連絡しました",
   // 名刺ページに出す作品（works.ts の slug）。並べた順に出る
   workSlugs: ["line-bot-salon", "kintone-photo-studio", "ec-cs-chatbot"],
 };
