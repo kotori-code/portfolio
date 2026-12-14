@@ -3,9 +3,11 @@
 
 type Props = {
   className?: string;
+  /** つばさだけに付ける class（名刺ページで羽ばたかせるときに使う） */
+  wingClassName?: string;
 };
 
-export function KotoriIcon({ className }: Props) {
+export function KotoriIcon({ className, wingClassName }: Props) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
       {/* しっぽ */}
@@ -19,7 +21,7 @@ export function KotoriIcon({ className }: Props) {
       {/* 頭の毛 */}
       <path d="M30 17 Q30 9 36 8 Q33 13 35 17 Z" fill="#06C755" />
       {/* つばさ */}
-      <path d="M17 36 Q24 28 31 37 Q25 46 17 36 Z" fill="#05A847" />
+      <path d="M17 36 Q24 28 31 37 Q25 46 17 36 Z" fill="#05A847" className={wingClassName} />
       {/* 目 */}
       <circle cx="41" cy="29" r="3.2" fill="#2B2B2B" />
       <circle cx="42.2" cy="27.8" r="1.1" fill="#FFFFFF" />

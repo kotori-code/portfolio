@@ -69,9 +69,54 @@ body {
   animation: hint-bounce 1.6s ease-in-out infinite;
 }
 
+/* 鳥: 左下の画面の外から、羽ばたきながら弧をえがいて飛んできて、着地で少しはずむ */
+@keyframes bird-fly-in {
+  0% {
+    opacity: 0;
+    transform: translate(-70vw, 60px) rotate(-12deg) scale(0.7);
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-30vw, -50px) rotate(-8deg) scale(0.85);
+  }
+  80% {
+    transform: translate(0, -14px) rotate(4deg) scale(1);
+  }
+  90% {
+    transform: translate(0, 3px) rotate(0) scale(1.04, 0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bird-fly-in {
+  animation: bird-fly-in 1.2s cubic-bezier(0.25, 0.8, 0.35, 1) both;
+}
+
+/* つばさの羽ばたき（飛んでいるあいだだけ。付け根を中心に回す） */
+@keyframes wing-flap {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-40deg);
+  }
+}
+.bird-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 40%;
+  animation: wing-flap 0.18s ease-in-out 6;
+}
+
 /* 動きを減らす設定の人には、動かさずにそのまま見せる */
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
+  .bird-fly-in,
+  .bird-wing,
   .hint-bounce {
     animation: none;
   }
