@@ -84,7 +84,7 @@ export default function CardPage() {
           style={{ animationDelay: "1900ms" }}
           aria-hidden
         >
-          実績を見る
+          実績の一例を見る
           <span className="hint-bounce mt-1 block text-base">↓</span>
         </p>
       </section>
@@ -103,7 +103,7 @@ export default function CardPage() {
       {cardWorks.length > 0 && (
         <section className="mt-12">
           <Reveal>
-            <h2 className="text-center text-sm font-bold tracking-widest text-muted">実績</h2>
+            <h2 className="text-center text-sm font-bold tracking-widest text-muted">実績の一例</h2>
           </Reveal>
           <ul className="mt-4 space-y-3">
             {cardWorks.map((work, index) => (
