@@ -1,0 +1,24 @@
+# PR を作ると、型チェック・Lint・ビルドを自動で実行する（失敗したらマージしない）
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 型チェック
+        run: npx next typegen && npx tsc --noEmit
+      - name: Lint
+        run: npx eslint src
+      - name: ビルド
+        run: npx next build
