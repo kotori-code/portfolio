@@ -17,6 +17,14 @@ export const profile = {
   instagramUrl: "https://www.instagram.com/kotori_code.se/",
 };
 
+// デジタル名刺（/card）。紙の名刺の QR コードと NFC カードから開くページ
+export const card = {
+  title: "アプリ・システム開発",
+  tagline: ["毎日の手間を、", "ボタン１つで簡単に。"],
+  // 名刺ページに出す作品（works.ts の slug）。並べた順に出る
+  workSlugs: ["line-bot-salon", "kintone-photo-studio", "ec-cs-chatbot"],
+};
+
 export type Contact = {
   label: string;
   description: string;
