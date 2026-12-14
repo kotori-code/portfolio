@@ -13,7 +13,12 @@ export const metadata: Metadata = {
   title: "デジタル名刺",
   description: `${card.title}｜${card.tagline.join("")}`,
   alternates: { canonical: "/card" },
+  // 名刺を受け取った人だけが開くページなので、検索結果には出さない（フルネームを載せるため）
+  robots: { index: false, follow: false },
 };
+
+// フルネームが入っていればフルネームを大きく出し、kotori-code は屋号として小さく出す
+const hasFullName = card.fullName !== "";
 
 const mailUrl = `mailto:${card.email}?subject=${encodeURIComponent(card.emailSubject)}`;
 const formUrl = contacts.find((contact) => contact.label === "お問い合わせフォーム")?.href ?? "";
@@ -34,14 +39,19 @@ export default function CardPage() {
             <div className="bird-fly-in">
               <KotoriIcon className="mx-auto h-24 w-24" wingClassName="bird-wing" />
             </div>
-            <h1 className="fade-up mt-4 text-2xl font-bold tracking-tight" style={{ animationDelay: "900ms" }}>
-              {profile.name}
-            </h1>
+            <div className="fade-up mt-4" style={{ animationDelay: "900ms" }}>
+              {hasFullName && card.fullNameKana !== "" && (
+                <p className="text-xs tracking-widest text-muted">{card.fullNameKana}</p>
+              )}
+              <h1 className="text-2xl font-bold tracking-tight">
+                {hasFullName ? card.fullName : profile.name}
+              </h1>
+            </div>
             <p
               className="fade-up mt-1 text-sm font-medium text-primary-dark"
               style={{ animationDelay: "1000ms" }}
             >
-              {card.title}
+              {hasFullName ? `${profile.name}｜${card.title}` : card.title}
             </p>
             <p className="fade-up mt-4 text-lg font-bold leading-snug" style={{ animationDelay: "1150ms" }}>
               {card.tagline.map((phrase) => (

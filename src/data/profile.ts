@@ -19,6 +19,10 @@ export const profile = {
 
 // デジタル名刺（/card）。紙の名刺の QR コードと NFC カードから開くページ
 export const card = {
+  // フルネームとふりがな。"" の間は、名前の代わりに kotori-code を出す
+  // 例: fullName: "山田 太郎", fullNameKana: "やまだ たろう"
+  fullName: "",
+  fullNameKana: "",
   title: "アプリ・システム開発",
   tagline: ["毎日の手間を、", "ボタン１つで簡単に。"],
   // 名刺から一番押してほしいボタン（LINE の友だち追加）
