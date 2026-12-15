@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// スクロールして画面に入ったら、下からふわっと出てくる（動きを減らす設定の人には動かさない。globals.css の .reveal）
+// スクロールして画面に入ったら、その場でだんだん濃くなる（動きを減らす設定の人には動かさない。globals.css の .reveal）
 export function Reveal({
   children,
   delay = 0,

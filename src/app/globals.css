@@ -3,6 +3,27 @@
 :root {
   --background: #faf7f2;
   --foreground: #2b2b2b;
+  --primary: #06c755;
+  --primary-dark: #05a847;
+  --accent: #c9a27e;
+  --muted: #6b6b6b;
+  --line: #e8e2d8;
+}
+
+/* デジタル名刺（/card）だけ、紙の名刺と同じラベンダーの配色にする（値は印刷データの画像から取った） */
+body:has(.card-page) {
+  --background: #d9c6d8;
+  --foreground: #2a2230;
+  --primary: #6a4a70;
+  --primary-dark: #6a4a70;
+  --accent: #6a4a70;
+  --muted: #574960;
+  --line: #c4adc3;
+  --soft: #f1eaf1;
+  /* 鳥も紙の名刺と同じ色に */
+  --kotori-body: #5cc461;
+  --kotori-wing: #4aa552;
+  --kotori-belly: #ffffff;
 }
 
 @theme inline {
@@ -12,13 +33,13 @@
   --font-mono: var(--font-geist-mono);
 
   /* サイトの配色 */
-  --color-primary: #06c755;
-  --color-primary-dark: #05a847;
-  --color-accent: #c9a27e;
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
   --color-surface: #ffffff;
-  --color-ink: #2b2b2b;
-  --color-muted: #6b6b6b;
-  --color-line: #e8e2d8;
+  --color-ink: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
 }
 
 body {
@@ -27,32 +48,29 @@ body {
 }
 
 /* デジタル名刺（/card）の動き */
-/* 開いたとき: 上から順に、下からふわっと出る */
-@keyframes fade-up {
+/* 開いたとき: 鳥が着地したあと、上から順に、その場でだんだん濃くなる */
+/* 出る順番は --order（0 が一番上のヘッダー）で決める */
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
-.fade-up {
-  animation: fade-up 0.6s ease-out both;
+.fade-in,
+body:has(.card-page) > header {
+  animation: fade-in 1s ease-in-out both;
+  animation-delay: calc(1.5s + var(--order, 0) * 0.25s);
 }
 
 /* スクロールしたとき: 画面に入ったら出る（Reveal.tsx が is-visible を付ける） */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
+  transition: opacity 1s ease-in-out;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
 }
 
 /* 「下にもあります」の矢印 */
@@ -93,7 +111,7 @@ body {
   }
 }
 .bird-fly-in {
-  animation: bird-fly-in 1.2s cubic-bezier(0.25, 0.8, 0.35, 1) both;
+  animation: bird-fly-in 1.5s cubic-bezier(0.25, 0.8, 0.35, 1) both;
 }
 
 /* つばさの羽ばたき（飛んでいるあいだだけ。付け根を中心に回す） */
@@ -109,12 +127,13 @@ body {
 .bird-wing {
   transform-box: fill-box;
   transform-origin: 100% 40%;
-  animation: wing-flap 0.18s ease-in-out 6;
+  animation: wing-flap 0.18s ease-in-out 8;
 }
 
 /* 動きを減らす設定の人には、動かさずにそのまま見せる */
 @media (prefers-reduced-motion: reduce) {
-  .fade-up,
+  .fade-in,
+  body:has(.card-page) > header,
   .bird-fly-in,
   .bird-wing,
   .hint-bounce {
@@ -122,7 +141,6 @@ body {
   }
   .reveal {
     opacity: 1;
-    transform: none;
     transition: none;
   }
 }

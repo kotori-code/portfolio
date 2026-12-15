@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { KotoriIcon } from "@/components/KotoriIcon";
 import { Reveal } from "@/components/Reveal";
 import { card, contacts, profile } from "@/data/profile";
@@ -17,6 +18,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// スマホのブラウザの上の帯も、ページの背景（globals.css の .card-page）と同じ色にする
+export const viewport: Viewport = { themeColor: "#d9c6d8" };
+
 // フルネームが入っていればフルネームを大きく出し、kotori-code は屋号として小さく出す
 const hasFullName = card.fullName !== "";
 
@@ -26,12 +30,15 @@ const cardWorks = card.workSlugs
   .map((slug) => getWork(slug))
   .filter((work): work is Work => work !== undefined);
 
+// 上から何番目に出すか（0 はヘッダー。間隔は globals.css の .fade-in）
+const order = (n: number) => ({ "--order": n }) as CSSProperties;
+
 export default function CardPage() {
   return (
     // 鳥が画面の外から飛んでくるので、横にはみ出した分は隠す（横スクロールを出さない）
-    <div className="overflow-x-clip">
+    <div className="card-page overflow-x-clip">
     <main className="mx-auto max-w-md px-5 pb-16">
-      {/* 1 画面目: 名前から「メールを送る」までを、開いたときに上から順に出す */}
+      {/* 1 画面目: 名前から「メールを送る」までを、鳥が着地したあとに上から順に出す */}
       <section className="flex min-h-[calc(100svh-3.5rem)] flex-col">
         <div className="flex flex-1 flex-col justify-center py-8">
           <div className="text-center">
@@ -39,7 +46,7 @@ export default function CardPage() {
             <div className="bird-fly-in">
               <KotoriIcon className="mx-auto h-24 w-24" wingClassName="bird-wing" />
             </div>
-            <div className="fade-up mt-4" style={{ animationDelay: "900ms" }}>
+            <div className="fade-in mt-4" style={order(1)}>
               {hasFullName && card.fullNameKana !== "" && (
                 <p className="text-xs tracking-widest text-muted">{card.fullNameKana}</p>
               )}
@@ -48,12 +55,12 @@ export default function CardPage() {
               </h1>
             </div>
             <p
-              className="fade-up mt-1 text-sm font-medium text-primary-dark"
-              style={{ animationDelay: "1000ms" }}
+              className="fade-in mt-1 text-sm font-medium text-primary-dark"
+              style={order(2)}
             >
               {hasFullName ? `${profile.name}｜${card.title}` : card.title}
             </p>
-            <p className="fade-up mt-4 text-lg font-bold leading-snug" style={{ animationDelay: "1150ms" }}>
+            <p className="fade-in mt-4 text-lg font-bold leading-snug" style={order(3)}>
               {card.tagline.map((phrase) => (
                 <span key={phrase} className="inline-block">
                   {phrase}
@@ -62,12 +69,12 @@ export default function CardPage() {
             </p>
           </div>
 
-          {/* その場で押してもらうボタン。LINE の友だち追加を一番目立たせる */}
+          {/* その場で押してもらうボタン。LINE の友だち追加を一番目立たせる（LINE の緑のまま） */}
           <div className="mt-8 space-y-3">
-            <div className="fade-up" style={{ animationDelay: "1300ms" }}>
+            <div className="fade-in" style={order(4)}>
               <a
                 href={card.lineUrl}
-                className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-5 text-lg font-bold text-white shadow-md transition hover:bg-primary-dark active:scale-[0.98]"
+                className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-[#06c755] px-6 py-5 text-lg font-bold text-white shadow-md transition hover:bg-[#05a847] active:scale-[0.98]"
               >
                 <LineMark />
                 LINE で友だち追加
@@ -76,12 +83,12 @@ export default function CardPage() {
                 押すと LINE が開きます。「追加」を押して完了です
               </p>
             </div>
-            <div className="fade-up" style={{ animationDelay: "1450ms" }}>
+            <div className="fade-in" style={order(5)}>
               <a
                 href={mailUrl}
-                className="flex min-h-14 items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-surface px-6 py-4 font-bold text-primary-dark transition hover:bg-primary/5 active:scale-[0.98]"
+                className="flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-(--soft) px-6 py-4 font-bold text-ink transition hover:bg-surface active:scale-[0.98]"
               >
-                <span aria-hidden>✉️</span>
+                <MailIcon />
                 メールを送る
               </a>
             </div>
@@ -90,8 +97,8 @@ export default function CardPage() {
 
         {/* 下にも続きがあることを知らせる */}
         <p
-          className="fade-up pb-4 text-center text-xs text-muted"
-          style={{ animationDelay: "1900ms" }}
+          className="fade-in pb-4 text-center text-xs text-muted"
+          style={order(6)}
           aria-hidden
         >
           実績の一例を見る
@@ -103,7 +110,7 @@ export default function CardPage() {
       <Reveal className="mt-6">
         <Link
           href="/"
-          className="flex min-h-14 items-center justify-center rounded-2xl border border-line bg-surface px-6 py-4 font-bold transition hover:border-accent active:scale-[0.98]"
+          className="flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 py-4 font-bold text-white transition hover:opacity-90 active:scale-[0.98]"
         >
           ポートフォリオを見る
         </Link>
@@ -209,6 +216,25 @@ function LineMark() {
         d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"
         fill="#FFFFFF"
       />
+    </svg>
+  );
+}
+
+// メールの封筒（紙の名刺と同じ、線だけの絵）
+function MailIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-6 w-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 7.5 8.5 6 8.5-6" />
     </svg>
   );
 }
