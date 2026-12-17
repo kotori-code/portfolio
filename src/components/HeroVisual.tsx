@@ -43,8 +43,10 @@ export function HeroVisual() {
         />
       </div>
 
-      {/* 小鳥：スマホの上にとまっている */}
-      <KotoriIcon className="absolute -top-[9%] right-[10%] z-30 w-[16%] drop-shadow" />
+      {/* 小鳥：左から羽ばたきながら飛んできて、スマホの上にとまる（名刺ページと同じ動き） */}
+      <div className="bird-fly-in absolute -top-[9%] right-[10%] z-30 w-[16%]">
+        <KotoriIcon className="w-full drop-shadow" wingClassName="bird-wing" />
+      </div>
     </div>
   );
 }

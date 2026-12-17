@@ -4,7 +4,7 @@
 
 type Props = {
   className?: string;
-  /** つばさだけに付ける class（名刺ページで羽ばたかせるときに使う） */
+  /** つばさだけに付ける class（名刺ページとトップページで羽ばたかせるときに使う） */
   wingClassName?: string;
 };
 
