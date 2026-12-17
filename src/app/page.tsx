@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { HeroVisual } from "@/components/HeroVisual";
+import { Reveal } from "@/components/Reveal";
 import { WorkCard } from "@/components/WorkCard";
 import { contacts, profile, services, strengths } from "@/data/profile";
 import { works } from "@/data/works";
@@ -17,19 +19,29 @@ function Phrases({ phrases }: { phrases: string[] }) {
   ));
 }
 
+// 開いたときに上から何番目に出すか（間隔は globals.css の .fade-in）
+const order = (n: number) => ({ "--order": n }) as CSSProperties;
+
+// 横に並んだものを、左から少しずつずらして出す（ミリ秒）
+const stagger = (index: number, columns: number) => (index % columns) * 120;
+
 export default function Home() {
   return (
-    <main>
+    // 鳥が画面の外から飛んでくるので、横にはみ出した分は隠す（横スクロールを出さない）
+    <main className="home-page overflow-x-clip">
       {/* はじめに */}
       <section className="mx-auto grid max-w-5xl items-center gap-12 px-5 pb-16 pt-16 sm:pt-24 md:grid-cols-[1.1fr_1fr]">
         <div>
-          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1
+            className="fade-in text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
+            style={order(0)}
+          >
             <Phrases phrases={profile.lead} />
           </h1>
-          <p className="mt-6 max-w-2xl leading-relaxed text-muted">
+          <p className="fade-in mt-6 max-w-2xl leading-relaxed text-muted" style={order(1)}>
             <Phrases phrases={profile.description} />
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="fade-in mt-8 flex flex-wrap gap-3" style={order(2)}>
             <a
               href="#works"
               className="rounded-full bg-primary px-6 py-3 font-medium text-white transition hover:bg-primary-dark"
@@ -50,14 +62,18 @@ export default function Home() {
       {/* 強み */}
       <section className="mx-auto max-w-5xl px-5 pb-20">
         <div className="grid gap-4 sm:grid-cols-2">
-          {strengths.map((item) => (
-            <div key={item.title} className="rounded-2xl border border-line bg-surface p-6">
+          {strengths.map((item, i) => (
+            <Reveal
+              key={item.title}
+              delay={stagger(i, 2)}
+              className="rounded-2xl border border-line bg-surface p-6"
+            >
               <p className="text-2xl" aria-hidden>
                 {item.emoji}
               </p>
               <h2 className="mt-2 font-bold">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -66,8 +82,12 @@ export default function Home() {
       <section id="services" className="mx-auto max-w-5xl scroll-mt-16 px-5 py-20">
         <h2 className="text-2xl font-bold sm:text-3xl">できること</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {services.map((group) => (
-            <div key={group.title} className="rounded-2xl border border-line bg-surface p-6">
+          {services.map((group, i) => (
+            <Reveal
+              key={group.title}
+              delay={stagger(i, 2)}
+              className="rounded-2xl border border-line bg-surface p-6"
+            >
               <h3 className="font-bold">
                 <span aria-hidden>{group.emoji}</span> {group.title}
               </h3>
@@ -81,7 +101,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -93,7 +113,9 @@ export default function Home() {
           <p className="mt-2 text-muted">画面の写真はサンプルのデータです。</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {works.map((work, i) => (
-              <WorkCard key={work.slug} work={work} priority={i < 3} />
+              <Reveal key={work.slug} delay={stagger(i, 3)} className="grid">
+                <WorkCard work={work} priority={i < 3} />
+              </Reveal>
             ))}
           </div>
         </div>

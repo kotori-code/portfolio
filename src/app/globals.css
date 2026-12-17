@@ -47,8 +47,8 @@ body {
   color: var(--foreground);
 }
 
-/* デジタル名刺（/card）の動き */
-/* 開いたとき: 鳥が着地したあと、上から順に、その場でだんだん濃くなる */
+/* デジタル名刺（/card）とトップページの動き */
+/* 開いたとき: 上から順に、その場でだんだん濃くなる（名刺は鳥が着地したあとから始まる） */
 /* 出る順番は --order（0 が一番上のヘッダー）で決める */
 @keyframes fade-in {
   from {
@@ -61,7 +61,13 @@ body {
 .fade-in,
 body:has(.card-page) > header {
   animation: fade-in 1s ease-in-out both;
-  animation-delay: calc(1.5s + var(--order, 0) * 0.25s);
+  animation-delay: calc(var(--fade-start, 1.5s) + var(--order, 0) * 0.25s);
+}
+
+/* トップページは、読む人を待たせないよう文字をすぐに出し、鳥は画面写真が見えてから飛んでくる */
+.home-page {
+  --fade-start: 0.1s;
+  --bird-start: 0.6s;
 }
 
 /* スクロールしたとき: 画面に入ったら出る（Reveal.tsx が is-visible を付ける） */
@@ -112,6 +118,7 @@ body:has(.card-page) > header {
 }
 .bird-fly-in {
   animation: bird-fly-in 1.5s cubic-bezier(0.25, 0.8, 0.35, 1) both;
+  animation-delay: var(--bird-start, 0s);
 }
 
 /* つばさの羽ばたき（飛んでいるあいだだけ。付け根を中心に回す） */
@@ -128,6 +135,14 @@ body:has(.card-page) > header {
   transform-box: fill-box;
   transform-origin: 100% 40%;
   animation: wing-flap 0.18s ease-in-out 8;
+  animation-delay: var(--bird-start, 0s);
+}
+
+/* JavaScript が動かない環境でも、中身が消えたままにならないようにする */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+  }
 }
 
 /* 動きを減らす設定の人には、動かさずにそのまま見せる */
