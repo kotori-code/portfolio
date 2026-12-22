@@ -33,26 +33,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-10 border-b border-line bg-background/90 backdrop-blur">
+        <header className="site-header sticky top-0 z-40 border-b border-line/70 bg-background/75 backdrop-blur-xl">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-            <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
+            <Link href="/" className="logo-link flex items-center gap-2 font-bold tracking-tight">
               <KotoriIcon className="h-7 w-7" />
               {profile.name}
             </Link>
             <nav className="flex gap-4 text-sm text-muted sm:gap-5">
-              <Link href="/#services" className="hidden hover:text-ink sm:block">
+              <Link href="/#services" className="nav-link hidden sm:block">
                 できること
               </Link>
-              <Link href="/#works" className="hover:text-ink">
+              <Link href="/#works" className="nav-link">
                 作品
               </Link>
-              <Link href="/#pricing" className="hover:text-ink">
+              <Link href="/#pricing" className="nav-link">
                 料金
               </Link>
-              <Link href="/#process" className="hover:text-ink">
+              <Link href="/#process" className="nav-link">
                 流れ
               </Link>
-              <Link href="/#contact" className="hover:text-ink">
+              <Link href="/#contact" className="nav-link">
                 連絡先
               </Link>
             </nav>

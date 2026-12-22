@@ -6,7 +6,7 @@ export function WorkCard({ work, priority = false }: { work: Work; priority?: bo
   return (
     <Link
       href={`/works/${work.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="work-card group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm"
     >
       <WorkCover work={work} priority={priority} />
       <div className="flex flex-1 flex-col gap-3 p-5">
