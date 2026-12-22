@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// トップで「LINE の予約が台帳に記録されて通知が届く」流れを見せる実演アニメーション。
+// トップで「LINE の問い合わせが台帳に記録されて通知が届く」流れを見せる実演アニメーション。
 // 動きは globals.css の demo-* クラス（CSS のみ）。JS がなくても中身はそのまま読める。
 export function AutomationDemo() {
   return (
@@ -16,11 +16,11 @@ export function AutomationDemo() {
       </div>
 
       <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-        {/* LINE の受付 */}
+        {/* LINE の問い合わせ受付 */}
         <div className="demo-card flex-1">
-          <p className="demo-label text-emerald-300">LINE で受付</p>
+          <p className="demo-label text-emerald-300">LINEで問い合わせ受付</p>
           <div className="demo-bubble">
-            明日10時に予約できますか？
+            見積もりの相談はできますか？
           </div>
           <div className="mt-3 flex items-center gap-2 text-xs text-white/60">
             <span className="demo-typing" aria-hidden>
@@ -28,7 +28,7 @@ export function AutomationDemo() {
               <span />
               <span />
             </span>
-            自動返信でその場で回答
+            自動返信で受付完了を案内
           </div>
         </div>
 
@@ -36,26 +36,26 @@ export function AutomationDemo() {
           <span className="demo-packet" />
         </div>
 
-        {/* スプレッドシートの台帳 */}
+        {/* スプレッドシートの問い合わせ台帳 */}
         <div className="demo-card relative flex-1">
           <span className="demo-badge" aria-hidden>
             通知
           </span>
-          <p className="demo-label text-cyan-200">スプレッドシート台帳</p>
+          <p className="demo-label text-cyan-200">問い合わせ台帳（スプレッドシート）</p>
           <ul className="demo-rows">
             <li>
               <span>09:00</span>
-              <span>カット</span>
-              <span className="demo-status">確定</span>
+              <span>新規問い合わせ</span>
+              <span className="demo-status">割当済</span>
             </li>
             <li>
               <span>09:30</span>
-              <span>カラー</span>
-              <span className="demo-status">確定</span>
+              <span>資料請求</span>
+              <span className="demo-status">対応中</span>
             </li>
             <li className="demo-row-new">
               <span>10:00</span>
-              <span>予約</span>
+              <span>見積もり相談</span>
               <span className="demo-status">自動記録</span>
             </li>
           </ul>
@@ -64,7 +64,7 @@ export function AutomationDemo() {
 
       <ol className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-white/75">
         <li className="demo-chip" style={{ animationDelay: "0s" }}>
-          1. LINEで受付
+          1. LINEで問い合わせ受付
         </li>
         <li className="demo-chip" style={{ animationDelay: "1.6s" }}>
           2. 台帳へ自動記録
