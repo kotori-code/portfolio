@@ -39,12 +39,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <KotoriIcon className="h-7 w-7" />
               {profile.name}
             </Link>
-            <nav className="flex gap-5 text-sm text-muted">
+            <nav className="flex gap-4 text-sm text-muted sm:gap-5">
               <Link href="/#services" className="hover:text-ink">
                 できること
               </Link>
               <Link href="/#works" className="hover:text-ink">
                 作品
+              </Link>
+              <Link href="/#process" className="hover:text-ink">
+                流れ
               </Link>
               <Link href="/#contact" className="hover:text-ink">
                 連絡先

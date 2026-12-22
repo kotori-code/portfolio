@@ -52,7 +52,7 @@ body {
 /* 出る順番は --order（0 が一番上のヘッダー）で決める */
 @keyframes fade-in {
   from {
-    opacity: 0;
+    opacity: 0.4;
   }
   to {
     opacity: 1;
@@ -60,23 +60,34 @@ body {
 }
 .fade-in,
 body:has(.card-page) > header {
-  animation: fade-in 1s ease-in-out both;
-  animation-delay: calc(var(--fade-start, 1.5s) + var(--order, 0) * 0.25s);
+  animation: fade-in 0.45s ease-out both;
+  animation-delay: calc(var(--fade-start, 1.5s) + var(--order, 0) * 0.08s);
 }
 
 /* トップページは、読む人を待たせないよう文字をすぐに出し、鳥は画面写真が見えてから飛んでくる */
 .home-page {
-  --fade-start: 0.1s;
+  --fade-start: 0s;
   --bird-start: 0.6s;
 }
 
-/* スクロールしたとき: 画面に入ったら出る（Reveal.tsx が is-visible を付ける） */
+/*
+ * スクロールしたとき: 画面に入ったら出る（Reveal.tsx が is-pending / is-visible を付ける）。
+ * 初期表示では見える状態にし、JavaScript が効かない場合でも空白にならないようにする。
+ */
 .reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+}
+.reveal.is-pending {
   opacity: 0;
-  transition: opacity 1s ease-in-out;
+  transform: translateY(8px);
 }
 .reveal.is-visible {
   opacity: 1;
+  transform: none;
 }
 
 /* 「下にもあります」の矢印 */
@@ -140,8 +151,10 @@ body:has(.card-page) > header {
 
 /* JavaScript が動かない環境でも、中身が消えたままにならないようにする */
 @media (scripting: none) {
-  .reveal {
+  .reveal,
+  .reveal.is-pending {
     opacity: 1;
+    transform: none;
   }
 }
 
@@ -154,8 +167,10 @@ body:has(.card-page) > header {
   .hint-bounce {
     animation: none;
   }
-  .reveal {
+  .reveal,
+  .reveal.is-pending {
     opacity: 1;
+    transform: none;
     transition: none;
   }
 }

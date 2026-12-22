@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { HeroVisual } from "@/components/HeroVisual";
 import { Reveal } from "@/components/Reveal";
 import { WorkCard } from "@/components/WorkCard";
-import { contacts, profile, services, strengths } from "@/data/profile";
+import { contacts, processSteps, profile, services, strengths } from "@/data/profile";
 import { works } from "@/data/works";
 
 // URL が入っている連絡先だけを表示する
@@ -24,6 +24,23 @@ const order = (n: number) => ({ "--order": n }) as CSSProperties;
 
 // 横に並んだものを、左から少しずつずらして出す（ミリ秒）
 const stagger = (index: number, columns: number) => (index % columns) * 120;
+
+// 業務改善の代表作を前に出す。ここにない作品は家族・個人向けとして後半にまとめる。
+const businessWorkSlugs = [
+  "line-bot-salon",
+  "realestate-inquiry",
+  "ec-cs-chatbot",
+  "doc-search-ai",
+  "kintone-photo-studio",
+  "blog-autopost",
+  "knowledge-search-ai",
+  "sales-dashboard",
+];
+const businessWorks = businessWorkSlugs.flatMap((slug) => {
+  const work = works.find((item) => item.slug === slug);
+  return work ? [work] : [];
+});
+const personalWorks = works.filter((work) => !businessWorkSlugs.includes(work.slug));
 
 export default function Home() {
   return (
@@ -52,9 +69,12 @@ export default function Home() {
               href="#contact"
               className="rounded-full border border-line bg-surface px-6 py-3 font-medium transition hover:border-accent"
             >
-              連絡先
+              無料相談・連絡先
             </a>
           </div>
+          <p className="fade-in mt-4 text-sm text-muted" style={order(3)}>
+            相談は無料です。全国オンラインで対応しています。
+          </p>
         </div>
         <HeroVisual />
       </section>
@@ -110,22 +130,62 @@ export default function Home() {
       <section id="works" className="scroll-mt-16 border-y border-line bg-surface/60 py-20">
         <div className="mx-auto max-w-5xl px-5">
           <h2 className="text-2xl font-bold sm:text-3xl">作品</h2>
-          <p className="mt-2 text-muted">画面の写真はサンプルのデータです。</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {works.map((work, i) => (
+          <p className="mt-2 leading-relaxed text-muted">
+            業務改善の作品は、練習・提案用に制作したサンプルです。実在のお客様の導入事例ではありません。画面の写真もサンプルのデータです。
+          </p>
+
+          <h3 className="mt-10 text-xl font-bold">業務改善の作品</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            問い合わせ・予約・社内文書など、中小企業や小さなお店の手作業を減らすための仕組みです。
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {businessWorks.map((work, i) => (
               <Reveal key={work.slug} delay={stagger(i, 3)} className="grid">
                 <WorkCard work={work} priority={i < 3} />
+              </Reveal>
+            ))}
+          </div>
+
+          <h3 className="mt-14 text-xl font-bold">家族・個人向けの作品</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            毎日の暮らしの中で使う、家族や個人向けの小さな Web アプリです。
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {personalWorks.map((work, i) => (
+              <Reveal key={work.slug} delay={stagger(i, 3)} className="grid">
+                <WorkCard work={work} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      {/* 相談から納品までの流れ */}
+      <section id="process" className="mx-auto max-w-5xl scroll-mt-16 px-5 py-20">
+        <h2 className="text-2xl font-bold sm:text-3xl">相談から納品までの流れ</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+          相談は無料です。全国オンラインで対応しています。料金は内容によりお見積もりします。まずは小さく始めて、様子を見ながら広げる形もご提案できます。
+        </p>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {processSteps.map((step, i) => (
+            <Reveal
+              key={step.title}
+              delay={stagger(i, 3)}
+              className="rounded-2xl border border-line bg-surface p-6"
+            >
+              <p className="text-sm font-bold text-primary-dark">{i + 1}</p>
+              <h3 className="mt-2 font-bold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
       {/* 連絡先 */}
       <section id="contact" className="scroll-mt-16 bg-ink py-20 text-white">
         <div className="mx-auto max-w-5xl px-5 text-center">
           <h2 className="text-2xl font-bold sm:text-3xl">ご相談・お問い合わせ</h2>
-          <p className="mt-4 text-white/70">「こんなことはできる？」という段階でも、お気軽にどうぞ。</p>
+          <p className="mt-4 text-white/70">相談は無料です。全国オンラインで対応しています。「こんなことはできる？」という段階でも、お気軽にどうぞ。</p>
 
           {directContacts.length > 0 && (
             <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
