@@ -20,19 +20,19 @@ export function HeroVisual() {
         </span>
       </div>
 
-      {/* 手前右：ECサイト専用の問い合わせチャットボット（スマホの枠） */}
+      {/* 手前右：専用チャットボット（スマホの枠。EC以外でも使えるので業種は限定しない） */}
       <div className="hero-shot hero-shot-main absolute right-0 top-0 z-10 w-[33%] overflow-hidden rounded-[1.6rem] border-[6px] border-slate-900 bg-slate-900">
         <Image
           src="/works/ec-cs-chatbot/chat-answer.png"
-          alt="作品「ECサイトの問い合わせチャット」の画面。AIが送料や交換の質問に答えている"
+          alt="作品「専用チャットボット」の画面。AIがよくある質問にその場で答えている"
           width={364}
           height={660}
           priority
           className="rounded-[1.1rem]"
           sizes="(min-width: 768px) 150px, 33vw"
         />
-        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/75 px-1.5 py-0.5 text-[9px] font-bold text-cyan-100 backdrop-blur sm:px-2 sm:text-[10px]">
-          EC専用チャットボット
+        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/75 px-2 py-0.5 text-[10px] font-bold text-cyan-100 backdrop-blur">
+          専用チャットボット
         </span>
       </div>
 
