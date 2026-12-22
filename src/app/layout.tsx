@@ -40,11 +40,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {profile.name}
             </Link>
             <nav className="flex gap-4 text-sm text-muted sm:gap-5">
-              <Link href="/#services" className="hover:text-ink">
+              <Link href="/#services" className="hidden hover:text-ink sm:block">
                 できること
               </Link>
               <Link href="/#works" className="hover:text-ink">
                 作品
+              </Link>
+              <Link href="/#pricing" className="hover:text-ink">
+                料金
               </Link>
               <Link href="/#process" className="hover:text-ink">
                 流れ

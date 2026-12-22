@@ -2,7 +2,15 @@ import type { CSSProperties } from "react";
 import { HeroVisual } from "@/components/HeroVisual";
 import { Reveal } from "@/components/Reveal";
 import { WorkCard } from "@/components/WorkCard";
-import { contacts, processSteps, profile, services, strengths } from "@/data/profile";
+import {
+  contacts,
+  pricingNote,
+  pricingPlans,
+  processSteps,
+  profile,
+  services,
+  strengths,
+} from "@/data/profile";
 import { works } from "@/data/works";
 
 // URL が入っている連絡先だけを表示する
@@ -160,8 +168,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 料金目安 */}
+      <section id="pricing" className="mx-auto max-w-5xl scroll-mt-16 px-5 py-20">
+        <h2 className="text-2xl font-bold sm:text-3xl">料金目安</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+          まずは小さく始めて、様子を見ながら広げる形もご提案できます。表示は税別です。
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {pricingPlans.map((plan, i) => (
+            <Reveal
+              key={plan.title}
+              delay={stagger(i, 2)}
+              className="rounded-2xl border border-line bg-surface p-6"
+            >
+              <h3 className="font-bold">{plan.title}</h3>
+              <p className="mt-3 text-2xl font-bold text-primary-dark">{plan.price}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{plan.body}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-sm leading-relaxed text-muted">{pricingNote}</p>
+      </section>
+
       {/* 相談から納品までの流れ */}
-      <section id="process" className="mx-auto max-w-5xl scroll-mt-16 px-5 py-20">
+      <section id="process" className="mx-auto max-w-5xl scroll-mt-16 px-5 pb-20 pt-4">
         <h2 className="text-2xl font-bold sm:text-3xl">相談から納品までの流れ</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">
           相談は無料です。全国オンラインで対応しています。料金は内容によりお見積もりします。まずは小さく始めて、様子を見ながら広げる形もご提案できます。
