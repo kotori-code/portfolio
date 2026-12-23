@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WorkCover } from "@/components/WorkCover";
-import { getWork, works } from "@/data/works";
+import { getWork, works, type Screenshot } from "@/data/works";
 
 // 作品ページはビルド時にすべて作る。一覧にない URL はページ内の notFound() で 404 にする
 // （cacheComponents が有効なので dynamicParams は使えない）。
@@ -87,26 +87,24 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
 
       {work.screenshots.length > 0 && (
         <Section title="画面">
-          <div className="grid grid-cols-2 gap-4 sm:gap-6">
-            {work.screenshots.map((shot) => (
-              <figure
-                key={shot.src}
-                className={shot.width > shot.height * 1.5 ? "col-span-2" : undefined}
-              >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(min-width: 768px) 360px, 50vw"
-                  className="h-auto w-full rounded-xl border border-line bg-surface"
-                />
-                {shot.caption && (
-                  <figcaption className="mt-2 text-center text-xs text-muted">{shot.caption}</figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
+          {work.screenshotGroups ? (
+            <div className="grid gap-12">
+              {work.screenshotGroups.map((group) => (
+                <section key={group.title}>
+                  <h3 className="text-lg font-bold">
+                    <span aria-hidden="true" className="mr-1 text-primary">・</span>
+                    {group.title}
+                  </h3>
+                  {group.description && (
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{group.description}</p>
+                  )}
+                  <ShotGrid shots={group.shots} stackOnPhone />
+                </section>
+              ))}
+            </div>
+          ) : (
+            <ShotGrid shots={work.screenshots} />
+          )}
           <p className="mt-3 text-xs text-muted">※ 画面の写真はサンプルのデータです。</p>
         </Section>
       )}
@@ -164,6 +162,35 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
         </div>
       )}
     </main>
+  );
+}
+
+// 画面の写真を並べる。横長の図は横いっぱい、縦長の画面は 2 列。
+// 文字のある画面写真なので、表示の幅の 2 倍の画像を読み込み、画質も上げてぼやけないようにする。
+// stackOnPhone: スマホでは 1 列にして、画面の文字が読める大きさで出す（できることごとにまとめたとき）。
+function ShotGrid({ shots, stackOnPhone = false }: { shots: Screenshot[]; stackOnPhone?: boolean }) {
+  return (
+    <div className={`mt-4 grid items-start gap-4 sm:grid-cols-2 sm:gap-6 ${stackOnPhone ? "grid-cols-1" : "grid-cols-2"}`}>
+      {shots.map((shot) => {
+        const wide = shot.width > shot.height * 1.5;
+        return (
+          <figure key={shot.src} className={wide ? "col-span-full" : stackOnPhone ? "mx-auto w-full max-w-sm sm:max-w-none" : undefined}>
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              quality={90}
+              sizes={wide ? "(min-width: 768px) 1536px, 200vw" : "(min-width: 768px) 768px, 100vw"}
+              className="h-auto w-full rounded-xl border border-line bg-surface"
+            />
+            {shot.caption && (
+              <figcaption className="mt-2 text-center text-xs text-muted">{shot.caption}</figcaption>
+            )}
+          </figure>
+        );
+      })}
+    </div>
   );
 }
 

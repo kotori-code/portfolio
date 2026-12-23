@@ -44,6 +44,7 @@ const businessWorkSlugs = [
   "blog-autopost",
   "knowledge-search-ai",
   "sales-dashboard",
+  "buyma-stock-check",
 ];
 const businessWorks = businessWorkSlugs.flatMap((slug) => {
   const work = works.find((item) => item.slug === slug);
