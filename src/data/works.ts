@@ -431,7 +431,6 @@ export const works: Work[] = [
       { src: "/works/buyma-stock-check/unpaid.png", alt: "未払いの画面。A さんの未払い 2 件・合計 4,800 円が並び、選んで「支払い済みにする」を押せる画面", width: 780, height: 1936, caption: "未払いの報酬と、支払い済みの記録" },
       { src: "/works/buyma-stock-check/partner.png", alt: "買付パートナーの設定画面。国・地域・通貨と、確認費・交通費・店舗買付・オンライン買付の報酬、状態を入れる欄がある", width: 780, height: 2200, caption: "買付パートナーごとの通貨と報酬" },
       { src: "/works/buyma-stock-check/docs.png", alt: "買付パートナーの契約書（PDF）と身分証の写真を保存し、ドライブで開ける画面", width: 780, height: 1446, caption: "契約書・身分証の保存" },
-      { src: "/works/buyma-stock-check/architecture.png", alt: "出品者が管理画面で商品を入力し、Google Apps Script が LINE 公式アカウントから買付パートナーに送り、返事をスプレッドシートに記録して一覧で比べられる流れと、書類を Google ドライブに保存する流れを示した構成図", width: 2200, height: 1450, caption: "構成図（月額 0 円の構成）" },
     ],
   },
   {
