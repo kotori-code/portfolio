@@ -16,7 +16,7 @@ export const profile = {
   ],
   githubUrl: "https://github.com/kotori-code",
   xUrl: "https://x.com/kotori_code",
-  instagramUrl: "https://www.instagram.com/kotori_code.se/",
+  instagramUrl: "https://www.instagram.com/kotori.code/",
 };
 
 // デジタル名刺（/card）。紙の名刺の QR コードと NFC カードから開くページ
