@@ -66,9 +66,9 @@ const buymaGroups: NonNullable<Work["screenshotGroups"]>[number][] = [
   },
   {
     title: "買付パートナーの管理",
-    description: "国・報酬を人ごとに決めておけます。通貨は在庫の金額と報酬で分けられます（例: 在庫は EUR、報酬は円）。契約書や身分証は、だれとも共有されない Google ドライブのフォルダに保存します。",
+    description: "国・報酬を人ごとに決めておけます。通貨は在庫の金額と報酬で分けられます（例: 在庫は €、報酬は円）。契約書や身分証は、だれとも共有されない Google ドライブのフォルダに保存します。",
     shots: [
-      { src: "/works/buyma-stock-check/partner-currency.png", alt: "買付パートナーの設定画面。国・地域、在庫の金額の通貨と報酬の通貨、確認費・交通費・店舗買付・オンライン買付の報酬を入れる欄がある", width: 780, height: 2630, caption: "在庫の金額と報酬で、通貨を分けられる" },
+      { src: "/works/buyma-stock-check/partner-currency-euro.png", alt: "買付パートナーの設定画面。国・地域、在庫の金額の通貨と報酬の通貨、確認費・交通費・店舗買付・オンライン買付の報酬を入れる欄がある", width: 780, height: 2630, caption: "在庫の金額と報酬で、通貨を分けられる" },
       { src: "/works/buyma-stock-check/docs.png", alt: "買付パートナーの契約書（PDF）と身分証の写真を保存し、ドライブで開ける画面", width: 780, height: 1446, caption: "契約書・身分証の保存" },
     ],
   },
