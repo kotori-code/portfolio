@@ -26,6 +26,8 @@ export type Work = {
   role?: string;
   facts?: { label: string; value: string }[];
   repoUrl?: string;
+  /** 作品ページの下に出すボタン（例: 出品ページ） */
+  links?: { href: string; label: string }[];
   siteUrl?: string;
   siteNote?: string;
   tags: string[];
@@ -375,7 +377,7 @@ export const works: Work[] = [
   },
   {
     slug: "buyma-stock-check",
-    title: "BUYMA 出品者向け 在庫確認システム（LINE）",
+    title: "BUYMA 在庫確認／買付パートナー管理システム（LINE）",
     catchphrase: "海外の買付パートナーへの在庫確認を LINE で一斉に。返事・報酬・支払いまで自動で記録。",
     summary:
       "BUYMA の出品者が、国内外の買付パートナーに「この商品の在庫はありますか？」と聞く作業をまとめるシステムです。管理画面で商品を入れて聞く相手を選ぶと、LINE にボタン付きのメッセージが届き、買付パートナーはボタンを押して金額を送るだけ。返事は一覧にまとまり、確認費・買付報酬・交通費と未払いの合計も自動で計算します。パソコンでもスマホでも使え、月額 0 円から始められます。",
@@ -416,6 +418,7 @@ export const works: Work[] = [
       { label: "月額", value: "0 円から（LINE の無料のプランは月 200 通まで）" },
       { label: "使える端末", value: "パソコン・スマホ・LINE" },
     ],
+    links: [{ href: "https://www.lancers.jp/menu/detail/1359908", label: "ランサーズの出品ページを見る" }],
     tags: ["LINE", "GAS", "業務効率化"],
     cover: { emoji: "🛍️", from: "#06C755", to: "#C9A27E" },
     screenshots: [
