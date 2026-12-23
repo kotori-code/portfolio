@@ -393,6 +393,7 @@ export const works: Work[] = [
       "支払ったら「支払い済みにする」でまとめて記録。金額は現地の通貨のまま（円に換算しない）",
       "買付パートナーごとに契約書・身分証を Google ドライブに保存。お休み中・契約解除も管理できる",
       "出品者のほかに、スタッフも専用リンクで管理画面を使える",
+      "複数のショップを経営している人は、ショップをボタンで選んで聞き、返事の一覧をショップで絞り込める（ショップ名と自分用のメモは相手に送らない）",
     ],
     highlights: [
       {
@@ -423,7 +424,7 @@ export const works: Work[] = [
     cover: { emoji: "🛍️", from: "#06C755", to: "#C9A27E" },
     screenshots: [
       { src: "/works/buyma-stock-check/cover.png", alt: "左から、管理画面で商品を入れる画面、LINE に届いた在庫確認のお願いに「在庫あり」と答えて金額を送る画面、返事の一覧の画面が矢印でつながった図", width: 1800, height: 1000, caption: "全体の流れ（① 聞く → ② ボタンで返事 → ③ 一覧に）" },
-      { src: "/works/buyma-stock-check/home.png", alt: "管理画面のトップ。「新しく聞く」「返事の一覧」「未払い 4 人・5 件」のボタンと、登録している買付パートナー 4 人（東京・大阪・ミラノ・パリ）が並ぶ画面", width: 780, height: 1800, caption: "管理画面のトップ（スマホ）" },
+      { src: "/works/buyma-stock-check/home-v2.png", alt: "管理画面のトップ。「新しく聞く」「返事の一覧」「未払い 4 人・5 件」のボタンと、登録している買付パートナー 4 人（東京・大阪・ミラノ・パリ）が並ぶ画面", width: 780, height: 1800, caption: "管理画面のトップ（スマホ）" },
       { src: "/works/buyma-stock-check/ask-product.png", alt: "聞く商品のブランド・商品名・品番・カラー・サイズ・商品リンクを入れる画面", width: 780, height: 1540, caption: "① 商品を入れる" },
       { src: "/works/buyma-stock-check/ask-partner.png", alt: "聞く相手を国ごとに選び、「2 人に LINE で送る」ボタンを押す画面", width: 780, height: 1050, caption: "② 聞く相手を国でしぼって選ぶ" },
       { src: "/works/buyma-stock-check/line-chat.png", alt: "買付パートナーの LINE に、商品の項目とコピーボタン、「在庫あり」「在庫なし」のボタンが付いたメッセージが届き、在庫ありを押して金額を送ると受け取りの返事が来る画面のイメージ", width: 780, height: 1600, caption: "買付パートナーの LINE（画面のイメージ）" },
@@ -431,6 +432,9 @@ export const works: Work[] = [
       { src: "/works/buyma-stock-check/unpaid.png", alt: "未払いの画面。A さんの未払い 2 件・合計 4,800 円が並び、選んで「支払い済みにする」を押せる画面", width: 780, height: 1936, caption: "未払いの報酬と、支払い済みの記録" },
       { src: "/works/buyma-stock-check/partner.png", alt: "買付パートナーの設定画面。国・地域・通貨と、確認費・交通費・店舗買付・オンライン買付の報酬、状態を入れる欄がある", width: 780, height: 2200, caption: "買付パートナーごとの通貨と報酬" },
       { src: "/works/buyma-stock-check/docs.png", alt: "買付パートナーの契約書（PDF）と身分証の写真を保存し、ドライブで開ける画面", width: 780, height: 1446, caption: "契約書・身分証の保存" },
+      { src: "/works/buyma-stock-check/shops-settings.png", alt: "設定のショップの欄。ショップ A とショップ B が登録され、名前を直す・消すボタンと、ショップを足す欄がある画面", width: 780, height: 1326, caption: "複数ショップ: 設定でショップを登録" },
+      { src: "/works/buyma-stock-check/shops-ask.png", alt: "新しく聞く画面のいちばん上で、ショップ A とショップ B のボタンからショップ A を選び、買付パートナーには送られないメモに「急ぎ」と入れた画面", width: 780, height: 1341, caption: "複数ショップ: ショップを選んで聞く（メモも相手には送られない）" },
+      { src: "/works/buyma-stock-check/shops-list.png", alt: "返事の一覧の絞り込みにショップの選択欄があり、問い合わせの上にショップ A の印が出ている画面", width: 780, height: 2060, caption: "複数ショップ: 返事の一覧をショップで絞り込み" },
     ],
   },
   {
