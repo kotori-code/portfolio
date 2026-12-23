@@ -21,13 +21,16 @@ export function WorkCover({ work, priority = false }: { work: Work; priority?: b
           fill
           priority={priority}
           sizes="(min-width: 768px) 33vw, 100vw"
-          className={isWide ? "object-contain p-4" : "object-cover object-top"}
+          className={`transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
+            isWide ? "object-contain p-4" : "object-cover object-top"
+          }`}
         />
       ) : (
         <span aria-hidden className="absolute inset-0 flex items-center justify-center text-7xl drop-shadow">
           {work.cover.emoji}
         </span>
       )}
+      <span className="work-cover-shine" aria-hidden />
     </div>
   );
 }
