@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 // スマホのブラウザの上の帯も、ページの背景（globals.css の .card-page）と同じ色にする
-export const viewport: Viewport = { themeColor: "#d9c6d8" };
+export const viewport: Viewport = { themeColor: "#0a1128" };
 
 // フルネームが入っていればフルネームを大きく出し、kotori-code は屋号として小さく出す
 const hasFullName = card.fullName !== "";
@@ -36,8 +36,11 @@ const order = (n: number) => ({ "--order": n }) as CSSProperties;
 export default function CardPage() {
   return (
     // 鳥が画面の外から飛んでくるので、横にはみ出した分は隠す（横スクロールを出さない）
-    <div className="card-page overflow-x-clip">
-    <main className="mx-auto max-w-md px-5 pb-16">
+    <div className="card-page hero-tech relative overflow-x-clip">
+    <span className="hero-node" style={{ top: "12%", left: "8%" }} aria-hidden />
+    <span className="hero-node" style={{ top: "22%", right: "10%", animationDelay: "1.4s" }} aria-hidden />
+    <span className="hero-node" style={{ top: "58%", left: "6%", animationDelay: "2.6s" }} aria-hidden />
+    <main className="relative z-10 mx-auto max-w-md px-5 pb-16">
       {/* 1 画面目: 名前から「メールを送る」までを、鳥が着地したあとに上から順に出す */}
       <section className="flex min-h-[calc(100svh-3.5rem)] flex-col">
         <div className="flex flex-1 flex-col justify-center py-8">
@@ -50,7 +53,7 @@ export default function CardPage() {
               {hasFullName && card.fullNameKana !== "" && (
                 <p className="text-xs tracking-widest text-muted">{card.fullNameKana}</p>
               )}
-              <h1 className="text-2xl font-bold tracking-tight">
+              <h1 className="hero-gradient-text text-2xl font-bold tracking-tight">
                 {hasFullName ? card.fullName : profile.name}
               </h1>
             </div>
