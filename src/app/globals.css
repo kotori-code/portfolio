@@ -10,20 +10,23 @@
   --line: #e8e2d8;
 }
 
-/* デジタル名刺（/card）だけ、紙の名刺と同じラベンダーの配色にする（値は印刷データの画像から取った） */
+/* デジタル名刺（/card）はポートフォリオのヒーローと同じダークネイビーの近未来配色にする */
 body:has(.card-page) {
-  --background: #d9c6d8;
-  --foreground: #2a2230;
-  --primary: #6a4a70;
-  --primary-dark: #6a4a70;
-  --accent: #6a4a70;
-  --muted: #574960;
-  --line: #c4adc3;
-  --soft: #f1eaf1;
-  /* 鳥も紙の名刺と同じ色に */
+  --background: #0a1128;
+  --foreground: #ecfeff;
+  --primary: #06c755;
+  --primary-dark: #4ade80;
+  --accent: #22d3ee;
+  --muted: #a5c4d4;
+  --line: rgba(103, 232, 249, 0.25);
+  --soft: rgba(255, 255, 255, 0.08);
   --kotori-body: #5cc461;
   --kotori-wing: #4aa552;
   --kotori-belly: #ffffff;
+}
+body:has(.card-page) .bg-surface {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
 }
 
 @theme inline {
