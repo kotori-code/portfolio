@@ -23,8 +23,8 @@ export const profile = {
 export const card = {
   // フルネームとふりがな。"" の間は、名前の代わりに kotori-code を出す
   // 例: fullName: "山田 太郎", fullNameKana: "やまだ たろう"
-  fullName: "高橋　琴美",
-  fullNameKana: "たかはし　ことみ",
+  fullName: "",
+  fullNameKana: "",
   title: "アプリ・システム開発",
   tagline: ["毎日の手間を、", "ボタン１つで簡単に。"],
   // 名刺から一番押してほしいボタン（LINE の友だち追加）
