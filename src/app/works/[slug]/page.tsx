@@ -138,16 +138,29 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
         </Section>
       )}
 
-      {work.repoUrl && (
-        <div className="mt-12">
-          <a
-            href={work.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-full bg-ink px-6 py-3 font-medium text-white transition hover:bg-ink/85"
-          >
-            GitHub でコードを見る
-          </a>
+      {(work.repoUrl || work.links) && (
+        <div className="mt-12 flex flex-wrap gap-3">
+          {work.links?.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-primary px-6 py-3 font-medium text-white transition hover:bg-primary-dark"
+            >
+              {link.label}
+            </a>
+          ))}
+          {work.repoUrl && (
+            <a
+              href={work.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-ink px-6 py-3 font-medium text-white transition hover:bg-ink/85"
+            >
+              GitHub でコードを見る
+            </a>
+          )}
         </div>
       )}
     </main>

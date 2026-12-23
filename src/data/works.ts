@@ -26,6 +26,8 @@ export type Work = {
   role?: string;
   facts?: { label: string; value: string }[];
   repoUrl?: string;
+  /** 作品ページの下に出すボタン（例: 出品ページ） */
+  links?: { href: string; label: string }[];
   siteUrl?: string;
   siteNote?: string;
   tags: string[];
@@ -371,6 +373,65 @@ export const works: Work[] = [
       { src: "/works/sales-dashboard/phone-numbers.png", alt: "スマホで見た、売上・粗利・リピート率の画面", width: 585, height: 1266, caption: "スマホの画面（大事な数字）" },
       { src: "/works/sales-dashboard/phone-category.png", alt: "スマホで見た、カテゴリ別の売上と売れている商品の画面", width: 585, height: 1266, caption: "スマホの画面（カテゴリ・商品）" },
       { src: "/works/sales-dashboard/architecture.png", alt: "社員が売上の CSV をダッシュボードに取り込み、売上がデータの保管庫に保存され、計算済みの数字だけが AI に渡ってコメントが返り、社員が画面で見る流れを示した構成図", width: 2000, height: 860, caption: "構成図（AI には計算済みの数字だけを渡す）" },
+    ],
+  },
+  {
+    slug: "buyma-stock-check",
+    title: "BUYMA 在庫確認／買付パートナー管理システム（LINE）",
+    catchphrase: "海外の買付パートナーへの在庫確認を LINE で一斉に。返事・報酬・支払いまで自動で記録。",
+    summary:
+      "BUYMA の出品者が、国内外の買付パートナーに「この商品の在庫はありますか？」と聞く作業をまとめるシステムです。管理画面で商品を入れて聞く相手を選ぶと、LINE にボタン付きのメッセージが届き、買付パートナーはボタンを押して金額を送るだけ。返事は一覧にまとまり、確認費・買付報酬・交通費と未払いの合計も自動で計算します。パソコンでもスマホでも使え、月額 0 円から始められます。",
+    notice:
+      "画面の写真は架空のデータ（A さん〜D さん・SAMPLE の商品）で撮影しています。LINE の画面はイメージです。BUYMA は株式会社エニグモの登録商標で、このシステムは BUYMA の公式サービスではありません。",
+    problem:
+      "お客様から在庫の問い合わせが来るたびに、国ごとの買付パートナーへ 1 人ずつ LINE で聞いている。誰から返事が来ていないか、在庫と金額はいくらか、誰にいくら報酬を払うかを、トークを見返して手で集計している。",
+    features: [
+      "商品（ブランド・商品名・品番・カラー・サイズ・リンク・画像）を入れ、聞く相手を国でしぼって選んで送る",
+      "買付パートナーは LINE のボタンで「在庫あり／なし」を押し、金額を数字で送るだけ",
+      "返事は一覧で比べられる（在庫・金額・未返信）。未返信の人には催促をボタン 1 つで、または自動で送る",
+      "確認費・店舗買付・オンライン買付・交通費の報酬を自動で記録し、未払いの件数と合計を人ごとに表示",
+      "支払ったら「支払い済みにする」でまとめて記録。金額は現地の通貨のまま（円に換算しない）",
+      "買付パートナーごとに契約書・身分証を Google ドライブに保存。お休み中・契約解除も管理できる",
+      "出品者のほかに、スタッフも専用リンクで管理画面を使える",
+    ],
+    highlights: [
+      {
+        title: "買付パートナーは「押すだけ」",
+        body: "海外の買付パートナーにも使ってもらえるよう、アプリのインストールやログインはなしにして、ふだん使っている LINE のボタンだけで返事ができるようにしました。ボタン付きのメッセージは文字をコピーできないため、品番などの項目ごとに「コピー」ボタンを付けています。",
+      },
+      {
+        title: "月額 0 円、データはお客様の Google アカウントに",
+        body: "Google Apps Script・スプレッドシート・LINE 公式アカウントの無料のプランだけで動く構成にしました。シートと書類は出品者のアカウントにだけ残り、スタッフは管理画面からしか触れません。",
+      },
+      {
+        title: "保守なしでも、お客様だけで運用できる",
+        body: "パッケージとしてお渡しするため、こちらが手を入れなくても困らない作りにしました。報酬の金額を変えても過去の記録は変わらない、契約解除の前に未払いを表示する、間違えた「支払い済み」は取り消せる、など迷いやすいところを先回りしています。",
+      },
+      {
+        title: "画像付きのマニュアルも、実物の画面から",
+        body: "操作マニュアルと導入の手順書は、実際の管理画面に架空のデータを流して撮った画像で作りました。画面を直したら、コマンド 1 つで画像を撮り直せます。",
+      },
+    ],
+    tech: ["Google Apps Script（ウェブアプリ）", "Google スプレッドシート", "Google ドライブ", "LINE Messaging API（Flex Message・Webhook）", "HTML / CSS / JavaScript", "Node.js（テスト・マニュアルの画像）"],
+    role: "要件定義・見積もり／設計／開発／テスト／納品資料（操作マニュアル・導入の手順書）",
+    facts: [
+      { label: "月額", value: "0 円から（LINE の無料のプランは月 200 通まで）" },
+      { label: "使える端末", value: "パソコン・スマホ・LINE" },
+    ],
+    links: [{ href: "https://www.lancers.jp/menu/detail/1359908", label: "ランサーズの出品ページを見る" }],
+    tags: ["LINE", "GAS", "業務効率化"],
+    cover: { emoji: "🛍️", from: "#06C755", to: "#C9A27E" },
+    screenshots: [
+      { src: "/works/buyma-stock-check/cover.png", alt: "左から、管理画面で商品を入れる画面、LINE に届いた在庫確認のお願いに「在庫あり」と答えて金額を送る画面、返事の一覧の画面が矢印でつながった図", width: 1800, height: 1000, caption: "全体の流れ（① 聞く → ② ボタンで返事 → ③ 一覧に）" },
+      { src: "/works/buyma-stock-check/home.png", alt: "管理画面のトップ。「新しく聞く」「返事の一覧」「未払い 4 人・5 件」のボタンと、登録している買付パートナー 4 人（東京・大阪・ミラノ・パリ）が並ぶ画面", width: 780, height: 1800, caption: "管理画面のトップ（スマホ）" },
+      { src: "/works/buyma-stock-check/ask-product.png", alt: "聞く商品のブランド・商品名・品番・カラー・サイズ・商品リンクを入れる画面", width: 780, height: 1540, caption: "① 商品を入れる" },
+      { src: "/works/buyma-stock-check/ask-partner.png", alt: "聞く相手を国ごとに選び、「2 人に LINE で送る」ボタンを押す画面", width: 780, height: 1050, caption: "② 聞く相手を国でしぼって選ぶ" },
+      { src: "/works/buyma-stock-check/line-chat.png", alt: "買付パートナーの LINE に、商品の項目とコピーボタン、「在庫あり」「在庫なし」のボタンが付いたメッセージが届き、在庫ありを押して金額を送ると受け取りの返事が来る画面のイメージ", width: 780, height: 1600, caption: "買付パートナーの LINE（画面のイメージ）" },
+      { src: "/works/buyma-stock-check/list.png", alt: "返事の一覧。問い合わせごとに、在庫あり・なし・未返信の人数と、人ごとの返事・金額・報酬、「未返信の 1 人に催促する」ボタンが並ぶ画面", width: 780, height: 2500, caption: "返事の一覧（未返信の人に催促も）" },
+      { src: "/works/buyma-stock-check/unpaid.png", alt: "未払いの画面。A さんの未払い 2 件・合計 4,800 円が並び、選んで「支払い済みにする」を押せる画面", width: 780, height: 1936, caption: "未払いの報酬と、支払い済みの記録" },
+      { src: "/works/buyma-stock-check/partner.png", alt: "買付パートナーの設定画面。国・地域・通貨と、確認費・交通費・店舗買付・オンライン買付の報酬、状態を入れる欄がある", width: 780, height: 2200, caption: "買付パートナーごとの通貨と報酬" },
+      { src: "/works/buyma-stock-check/docs.png", alt: "買付パートナーの契約書（PDF）と身分証の写真を保存し、ドライブで開ける画面", width: 780, height: 1446, caption: "契約書・身分証の保存" },
+      { src: "/works/buyma-stock-check/architecture.png", alt: "出品者が管理画面で商品を入力し、Google Apps Script が LINE 公式アカウントから買付パートナーに送り、返事をスプレッドシートに記録して一覧で比べられる流れと、書類を Google ドライブに保存する流れを示した構成図", width: 2200, height: 1450, caption: "構成図（月額 0 円の構成）" },
     ],
   },
   {
