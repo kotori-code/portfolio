@@ -517,6 +517,7 @@ export const works: Work[] = [
     tags: ["kintone", "AI", "業務効率化"],
     cover: { emoji: "📷", from: "#1D6FA5", to: "#8CC4E8" },
     screenshots: [
+      { src: "/works/kintone-photo-studio/ledger-image.svg", alt: "予約・問い合わせ台帳のイメージ（サンプル）。予約と問い合わせを1つの台帳で管理し、対応中・未対応・完了のステータスが見える画面のイメージ図", width: 1200, height: 750, caption: "予約・問い合わせ台帳のイメージ（サンプル）" },
       { src: "/works/kintone-photo-studio/architecture.png", alt: "kintone の予約アプリの変化を GAS が受け取り Google カレンダーに書き写す流れ、予約画面のボタンから GAS が空き候補を探す流れ、問い合わせから AI が資料だけを見て回答案を作る流れを示した構成図", width: 2000, height: 1250, caption: "構成図（赤い枠が作ったしくみ）" },
     ],
   },
